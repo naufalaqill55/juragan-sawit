@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rental Mobil Unit Usaha UNIDA Gontor</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --biru-unida: #003366;
+            --biru-aksen: #0056b3;
+            --putih: #ffffff;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+            background-color: #fcfcfc;
+        }
+
+        /* Navigasi */
+        .navbar {
+            background-color: var(--biru-unida) !important;
+            border-bottom: 3px solid #f1c40f;
+        }
+
+        .navbar-brand,
+        .nav-link {
+            color: var(--putih) !important;
+            font-weight: 600;
+        }
+
+        .nav-link:hover {
+            color: #f1c40f !important;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 51, 102, 0.8), rgba(0, 51, 102, 0.8)), url('https://via.placeholder.com/1920x800/003366/ffffff?text=UNIDA+GONTOR') center/cover;
+            padding: 120px 0;
+            color: var(--putih);
+            text-align: center;
+        }
+
+        /* Card Armada */
+        .card-armada {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: 0.3s;
+            background: white;
+            height: 100%;
+        }
+
+        .card-armada:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .badge-status {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            z-index: 5;
+        }
+
+        .img-box {
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 15px 15px 0 0;
+        }
+
+        .img-box img {
+            max-height: 100%;
+            max-width: 100%;
+            object-fit: contain;
+        }
+
+        /* Section Styling */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            color: var(--biru-unida);
+            font-weight: 700;
+            margin-bottom: 40px;
+            text-align: center;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            width: 60px;
+            height: 4px;
+            background: #f1c40f;
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Admin Panel Area */
+        .admin-section {
+            background: #fff1f1;
+            border: 2px dashed #dc3545;
+            border-radius: 20px;
+            padding: 40px;
+            margin-top: 50px;
+        }
+
+        footer {
+            background: var(--biru-unida);
+            color: var(--putih);
+            padding: 50px 0 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">UNIT USAHA UNIDA</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#tentang">Tentang</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#armada">Armada</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#testimoni">Testimoni</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#cs">CS</a></li>
+                    <li class="nav-item ms-lg-3"><a class="nav-link btn btn-warning text-dark px-3"
+                            href="javascript:void(0)" onclick="loginAdmin()">Admin Login</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="container">
+            <h1 class="display-3 fw-bold">Rental Mobil Unit Usaha</h1>
+            <h2 class="h3 fw-light">Universitas Darussalam Gontor</h2>
+            <p class="mt-4 px-lg-5">Layanan penyewaan kendaraan terpercaya untuk dosen, mahasiswa, tamu, dan umum dengan
+                standar pelayanan profesional dan armada yang selalu prima.</p>
+            <a href="#armada" class="btn btn-warning btn-lg mt-3 fw-bold px-5 py-3">CEK ARMADA</a>
+        </div>
+    </section>
+
+    <section id="tentang">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-md-6">
+                    <img src="https://via.placeholder.com/600x400/003366/FFFFFF?text=UNIDA+GONTOR"
+                        class="img-fluid rounded-4 shadow-lg" alt="Kampus">
+                </div>
+                <div class="col-md-6">
+                    <h2 class="fw-bold mb-4" style="color: var(--biru-unida);">Tentang Rental Unit Usaha</h2>
+                    <p>Merupakan unit bisnis resmi di bawah naungan UNIDA Gontor yang fokus pada penyediaan sarana
+                        transportasi berkualitas. Kami hadir untuk memberikan kemudahan bagi siapa saja yang membutuhkan
+                        kendaraan di wilayah Ponorogo dan sekitarnya.</p>
+                    <h4 class="fw-bold mt-4" style="color: var(--biru-aksen);">Kenapa Memilih Kami?</h4>
+                    <ul class="list-unstyled">
+                        <li class="mb-2">✅ <b>Resmi:</b> Unit dikelola langsung oleh universitas.</li>
+                        <li class="mb-2">✅ <b>Transparan:</b> Harga jujur tanpa biaya tersembunyi.</li>
+                        <li class="mb-2">✅ <b>Kondisi Prima:</b> Perawatan rutin berkala setiap bulan.</li>
+                        <li class="mb-2">✅ <b>Mudah:</b> Bisa sewa Lepas Kunci maupun Driver Profesional.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="armada" class="bg-light">
+        <div class="container">
+            <h2 class="section-title">Pilihan Armada</h2>
+            <div class="row g-4" id="user-armada-display">
+            </div>
+        </div>
+    </section>
+
+    <section id="testimoni">
+        <div class="container">
+            <h2 class="section-title">Ulasan Pelanggan</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="p-4 bg-white border-start border-4 border-warning shadow-sm rounded">
+                        <p class="fst-italic text-muted">"Alhamdulillah, Hiace-nya sangat nyaman untuk rombongan
+                            keluarga saat wisuda kemarin."</p>
+                        <h6 class="fw-bold mb-0">Ustadz Sulaiman</h6>
+                        <div class="text-warning">★★★★★</div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-4 bg-white border-start border-4 border-warning shadow-sm rounded">
+                        <p class="fst-italic text-muted">"Proses lepas kunci cepat dan persyaratan tidak ribet. Kondisi
+                            Avanza-nya masih sangat baru."</p>
+                        <h6 class="fw-bold mb-0">Al-Akh Rifqi</h6>
+                        <div class="text-warning">★★★★★</div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-4 bg-white border-start border-4 border-warning shadow-sm rounded text-center">
+                        <p class="mb-2">Punya pengalaman menyewa?</p>
+                        <button class="btn btn-outline-primary btn-sm">Beri Penilaian</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="admin-panel" class="d-none">
+        <div class="container admin-section">
+            <h2 class="fw-bold text-danger text-center mb-5">ADMIN DASHBOARD</h2>
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="card p-4 shadow-sm">
+                        <h5 class="fw-bold mb-3">Input Unit Baru</h5>
+                        <form id="formTambahUnit">
+                            <input type="text" id="addNama" class="form-control mb-2"
+                                placeholder="Nama Mobil (Contoh: Toyota Hiace)" required>
+                            <input type="number" id="addTahun" class="form-control mb-2" placeholder="Tahun" required>
+                            <input type="text" id="addHarga" class="form-control mb-2"
+                                placeholder="Harga (Misal: 500.000)" required>
+                            <select id="addDriver" class="form-select mb-3">
+                                <option value="opsional">Bisa Lepas Kunci</option>
+                                <option value="wajib">Wajib Driver</option>
+                            </select>
+                            <button type="submit" class="btn btn-danger w-100 fw-bold">SIMPAN UNIT</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="col-lg-8">
+                    <div class="card p-4 shadow-sm">
+                        <h5 class="fw-bold mb-3">Manajemen Inventaris</h5>
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle">
+                                <thead class="table-dark">
+                                    <tr>
+                                        <th>Armada</th>
+                                        <th>Tahun</th>
+                                        <th>Status</th>
+                                        <th>Hapus</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-table-body">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-5">
+                <button class="btn btn-dark px-5" onclick="hideAdmin()">Keluari Panel Admin</button>
+            </div>
+        </div>
+    </section>
+
+    <footer id="cs">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <h5 class="fw-bold text-warning mb-4">HUBUNGI KAMI</h5>
+                    <p>Gedung Unit Usaha Lantai 1<br>Kampus UNIDA Gontor Ponorogo</p>
+                    <p><b>WA:</b> 0812-3456-7890<br><b>Telp:</b> (0352) 481782</p>
+                </div>
+                <div class="col-md-4 text-center">
+                    <h5 class="fw-bold text-warning mb-4">MEDIA SOSIAL</h5>
+                    <a href="#" class="btn btn-outline-light rounded-circle me-2">IG</a>
+                    <a href="#" class="btn btn-outline-light rounded-circle me-2">FB</a>
+                    <a href="#" class="btn btn-outline-light rounded-circle">YT</a>
+                </div>
+                <div class="col-md-4 text-end">
+                    <h5 class="fw-bold text-warning mb-4">PEMBAYARAN</h5>
+                    <p>Mendukung QRIS, Transfer BNI, BRI, dan Mandiri secara otomatis.</p>
+                </div>
+            </div>
+            <hr class="mt-5 border-secondary">
+            <p class="text-center small mb-0">&copy; 2024 Unit Usaha UNIDA Gontor - Solusi Transportasi Anda</p>
+        </div>
+    </footer>
+
+    <div class="modal fade" id="modalBooking" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title fw-bold">Form Pemesanan</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="bookingContent">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // DATA MASTER (SESUAI REVISI TERAKHIR)
+        let armadaList = [
+            { nama: "Toyota All New Avanza", tahun: "2020", harga: "350.000", driver: "opsional", status: "Tersedia" },
+            { nama: "Toyota New Avanza", tahun: "2018", harga: "300.000", driver: "opsional", status: "Tersedia" },
+            { nama: "Toyota Grand Kijang Innova", tahun: "2014", harga: "450.000", driver: "opsional", status: "Terisi" },
+            { nama: "Toyota Hiace Premio", tahun: "2024", harga: "1.300.000", driver: "wajib", status: "Tersedia" },
+            { nama: "Toyota Nav1", tahun: "2014", harga: "600.000", driver: "wajib", status: "Tersedia" },
+            { nama: "Isuzu ELF NKR Long", tahun: "2017", harga: "1.000.000", driver: "wajib", status: "Tersedia" },
+            { nama: "Isuzu Giga Long", tahun: "2021", harga: "1.800.000", driver: "wajib", status: "Tersedia" },
+            { nama: "Daihatsu GranMax PickUp", tahun: "2012", harga: "250.000", driver: "opsional", status: "Tersedia" }
+        ];
+
+        // RENDER FUNGSI UTAMA
+        function renderAll() {
+            const userView = document.getElementById('user-armada-display');
+            const adminTable = document.getElementById('admin-table-body');
+            userView.innerHTML = '';
+            adminTable.innerHTML = '';
+
+            armadaList.forEach((car, index) => {
+                // Tampilan User
+                userView.innerHTML += `
+                    <div class="col-md-4 col-lg-3">
+                        <div class="card card-armada position-relative ${car.status === 'Terisi' ? 'opacity-75' : ''}">
+                            <span class="badge ${car.status === 'Tersedia' ? 'bg-success' : 'bg-danger'} badge-status">${car.status}</span>
+                            <div class="img-box">
+                                <img src="https://via.placeholder.com/300x180/003366/FFFFFF?text=${car.nama.replace(/ /g, '+')}" alt="Mobil">
+                            </div>
+                            <div class="card-body d-flex flex-column">
+                                <h6 class="fw-bold mb-1">${car.nama} (${car.tahun})</h6>
+                                <p class="small text-muted mb-3">${car.driver === 'wajib' ? '⚠️ Wajib Driver' : '✅ Lepas Kunci OK'}</p>
+                                <h5 class="text-primary fw-bold mt-auto mb-3">Rp ${car.harga} <small class="text-muted fs-6 fw-normal">/Hari</small></h5>
+                                <button class="btn btn-unida w-100 mt-2" ${car.status === 'Terisi' ? 'disabled' : ''} onclick="pesanUnit(${index})">
+                                    ${car.status === 'Tersedia' ? 'SEWA SEKARANG' : 'DIBOOKING'}
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                // Tampilan Admin Table
+                adminTable.innerHTML += `
+                    <tr>
+                        <td class="fw-bold">${car.nama}</td>
+                        <td>${car.tahun}</td>
+                        <td>
+                            <select class="form-select form-select-sm" onchange="gantiStatus(${index}, this.value)">
+                                <option value="Tersedia" ${car.status === 'Tersedia' ? 'selected' : ''}>Tersedia</option>
+                                <option value="Terisi" ${car.status === 'Terisi' ? 'selected' : ''}>Terisi</option>
+                            </select>
+                        </td>
+                        <td><button class="btn btn-sm btn-outline-danger" onclick="hapusUnit(${index})">Hapus</button></td>
+                    </tr>
+                `;
+            });
+        }
+
+        // FUNGSI PESAN (MODAL)
+        function pesanUnit(idx) {
+            const car = armadaList[idx];
+            const modalBody = document.getElementById('bookingContent');
+            modalBody.innerHTML = `
+                <div class="mb-3 text-center">
+                    <h4 class="fw-bold">${car.nama}</h4>
+                    <span class="badge bg-info">${car.tahun}</span>
+                </div>
+                <hr>
+                <div class="mb-3">
+                    <label class="fw-bold small">Pilihan Driver</label>
+                    <select class="form-select" id="pilihDriver">
+                        ${car.driver === 'wajib' ? '<option>Wajib Driver</option>' : '<option>Lepas Kunci</option><option>Dengan Driver</option>'}
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="fw-bold small">Titik Jemput</label>
+                    <input type="text" class="form-control" placeholder="Contoh: Gedung Utama">
+                </div>
+                <div class="mb-3">
+                    <label class="fw-bold small text-danger">Upload Foto KTP/KTM</label>
+                    <input type="file" class="form-control">
+                </div>
+                <p class="small text-muted mt-3">Pembayaran akan diarahkan ke Payment Gateway (QRIS/VA).</p>
+                <button class="btn btn-primary w-100 fw-bold py-2 mt-2" onclick="alert('Menghubungkan ke Payment Gateway...')">BAYAR SEKARANG</button>
+            `;
+            new bootstrap.Modal(document.getElementById('modalBooking')).show();
+        }
+
+        // FUNGSI ADMIN
+        function loginAdmin() {
+            let p = prompt("Masukkan Password Admin UNIDA:");
+            if (p === "adminunida") {
+                document.getElementById('admin-panel').classList.remove('d-none');
+                window.location.hash = "admin-panel";
+            } else { alert("Password Salah!"); }
+        }
+
+        function hideAdmin() { document.getElementById('admin-panel').classList.add('d-none'); }
+
+        document.getElementById('formTambahUnit').onsubmit = function (e) {
+            e.preventDefault();
+            armadaList.unshift({
+                nama: document.getElementById('addNama').value,
+                tahun: document.getElementById('addTahun').value,
+                harga: document.getElementById('addHarga').value,
+                driver: document.getElementById('addDriver').value,
+                status: "Tersedia"
+            });
+            renderAll();
+            this.reset();
+        };
+
+        function gantiStatus(idx, stat) { armadaList[idx].status = stat; renderAll(); }
+        function hapusUnit(idx) { if (confirm("Hapus unit ini?")) { armadaList.splice(idx, 1); renderAll(); } }
+
+        // START!
+        renderAll();
+    </script>
+</body>
+
+</html>
